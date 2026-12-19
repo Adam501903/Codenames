@@ -1,0 +1,140 @@
+{
+  "protocolVersion": 1,
+  "gameId": "opaque-backend-instance-id",
+  "matchId": 123,
+  "practiceMode": true,
+  "revision": 3,
+  "phase": "CLUE",
+  "serverTimeMs": 1797120012000,
+  "turnDeadlineMs": 1797120132000,
+  "startingTeam": "red",
+  "currentTeam": "blue",
+  "cards": [
+    {
+      "word": "Fence",
+      "color": "red"
+    },
+    {
+      "word": "Band"
+    },
+    {
+      "word": "Jail"
+    },
+    {
+      "word": "Owl"
+    },
+    {
+      "word": "Skeleton"
+    },
+    {
+      "word": "Dust",
+      "color": "neutral"
+    },
+    {
+      "word": "Pipe"
+    },
+    {
+      "word": "Teeth"
+    },
+    {
+      "word": "Knight"
+    },
+    {
+      "word": "Farm"
+    },
+    {
+      "word": "Honey"
+    },
+    {
+      "word": "Crab"
+    },
+    {
+      "word": "Turtle"
+    },
+    {
+      "word": "Glove"
+    },
+    {
+      "word": "Coat"
+    },
+    {
+      "word": "Floor"
+    },
+    {
+      "word": "Queen"
+    },
+    {
+      "word": "Factory"
+    },
+    {
+      "word": "Ice"
+    },
+    {
+      "word": "Coin"
+    },
+    {
+      "word": "Circle"
+    },
+    {
+      "word": "Hotel"
+    },
+    {
+      "word": "Butter"
+    },
+    {
+      "word": "Witch"
+    },
+    {
+      "word": "Wine"
+    }
+  ],
+  "remaining": {
+    "red": 8,
+    "blue": 8
+  },
+  "turns": [
+    {
+      "team": "red",
+      "cards": [
+        0,
+        5
+      ],
+      "clue": "Galaxy",
+      "number": 2
+    },
+    {
+      "team": "blue",
+      "cards": []
+    }
+  ],
+  "players": [
+    {
+      "id": "firebase-uid-alice",
+      "name": "Alice",
+      "team": "red",
+      "spymaster": true
+    },
+    {
+      "id": "firebase-uid-bob",
+      "name": "Bob",
+      "team": "blue",
+      "spymaster": true
+    },
+    {
+      "id": "firebase-uid-cara",
+      "name": "Cara",
+      "team": "red",
+      "spymaster": false
+    },
+    {
+      "id": "firebase-uid-dan",
+      "name": "Dan",
+      "team": "blue",
+      "spymaster": false
+    }
+  ],
+  "self": {
+    "playerId": "firebase-uid-cara"
+  },
+  "ownerId": "firebase-uid-alice"
+}

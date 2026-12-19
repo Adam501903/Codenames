@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "code": "CONFLICT",
+  "message": "It is not your turn",
+  "actionId": "client-action-0001"
+}

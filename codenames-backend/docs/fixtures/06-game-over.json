@@ -1,0 +1,172 @@
+{
+  "protocolVersion": 1,
+  "gameId": "opaque-backend-instance-id",
+  "matchId": 123,
+  "practiceMode": true,
+  "revision": 5,
+  "phase": "GAME_OVER",
+  "serverTimeMs": 1797120015000,
+  "startingTeam": "red",
+  "cards": [
+    {
+      "word": "Fence",
+      "color": "red"
+    },
+    {
+      "word": "Band"
+    },
+    {
+      "word": "Jail"
+    },
+    {
+      "word": "Owl"
+    },
+    {
+      "word": "Skeleton"
+    },
+    {
+      "word": "Dust",
+      "color": "neutral"
+    },
+    {
+      "word": "Pipe"
+    },
+    {
+      "word": "Teeth"
+    },
+    {
+      "word": "Knight"
+    },
+    {
+      "word": "Farm"
+    },
+    {
+      "word": "Honey"
+    },
+    {
+      "word": "Crab",
+      "color": "assassin"
+    },
+    {
+      "word": "Turtle"
+    },
+    {
+      "word": "Glove"
+    },
+    {
+      "word": "Coat"
+    },
+    {
+      "word": "Floor"
+    },
+    {
+      "word": "Queen"
+    },
+    {
+      "word": "Factory"
+    },
+    {
+      "word": "Ice"
+    },
+    {
+      "word": "Coin"
+    },
+    {
+      "word": "Circle"
+    },
+    {
+      "word": "Hotel"
+    },
+    {
+      "word": "Butter"
+    },
+    {
+      "word": "Witch"
+    },
+    {
+      "word": "Wine"
+    }
+  ],
+  "remaining": {
+    "red": 8,
+    "blue": 8
+  },
+  "turns": [
+    {
+      "team": "red",
+      "cards": [
+        0,
+        5
+      ],
+      "clue": "Galaxy",
+      "number": 2
+    },
+    {
+      "team": "blue",
+      "cards": [
+        11
+      ],
+      "clue": "Melody",
+      "number": 1
+    }
+  ],
+  "players": [
+    {
+      "id": "firebase-uid-alice",
+      "name": "Alice",
+      "team": "red",
+      "spymaster": true
+    },
+    {
+      "id": "firebase-uid-bob",
+      "name": "Bob",
+      "team": "blue",
+      "spymaster": true
+    },
+    {
+      "id": "firebase-uid-cara",
+      "name": "Cara",
+      "team": "red",
+      "spymaster": false
+    },
+    {
+      "id": "firebase-uid-dan",
+      "name": "Dan",
+      "team": "blue",
+      "spymaster": false
+    }
+  ],
+  "winnerTeam": "red",
+  "endReason": "assassin",
+  "self": {
+    "playerId": "firebase-uid-cara",
+    "key": [
+      "red",
+      "red",
+      "red",
+      "blue",
+      "red",
+      "neutral",
+      "neutral",
+      "blue",
+      "blue",
+      "blue",
+      "blue",
+      "assassin",
+      "neutral",
+      "red",
+      "red",
+      "red",
+      "blue",
+      "neutral",
+      "red",
+      "red",
+      "blue",
+      "neutral",
+      "neutral",
+      "blue",
+      "neutral"
+    ]
+  },
+  "ownerId": "firebase-uid-alice"
+}

@@ -1,0 +1,136 @@
+{
+  "protocolVersion": 1,
+  "gameId": "opaque-backend-instance-id",
+  "matchId": 123,
+  "practiceMode": true,
+  "revision": 1,
+  "phase": "GUESS",
+  "serverTimeMs": 1797120005000,
+  "turnDeadlineMs": 1797120125000,
+  "startingTeam": "red",
+  "currentTeam": "red",
+  "cards": [
+    {
+      "word": "Fence"
+    },
+    {
+      "word": "Band"
+    },
+    {
+      "word": "Jail"
+    },
+    {
+      "word": "Owl"
+    },
+    {
+      "word": "Skeleton"
+    },
+    {
+      "word": "Dust"
+    },
+    {
+      "word": "Pipe"
+    },
+    {
+      "word": "Teeth"
+    },
+    {
+      "word": "Knight"
+    },
+    {
+      "word": "Farm"
+    },
+    {
+      "word": "Honey"
+    },
+    {
+      "word": "Crab"
+    },
+    {
+      "word": "Turtle"
+    },
+    {
+      "word": "Glove"
+    },
+    {
+      "word": "Coat"
+    },
+    {
+      "word": "Floor"
+    },
+    {
+      "word": "Queen"
+    },
+    {
+      "word": "Factory"
+    },
+    {
+      "word": "Ice"
+    },
+    {
+      "word": "Coin"
+    },
+    {
+      "word": "Circle"
+    },
+    {
+      "word": "Hotel"
+    },
+    {
+      "word": "Butter"
+    },
+    {
+      "word": "Witch"
+    },
+    {
+      "word": "Wine"
+    }
+  ],
+  "remaining": {
+    "red": 9,
+    "blue": 8
+  },
+  "turns": [
+    {
+      "team": "red",
+      "cards": [],
+      "clue": "Galaxy",
+      "number": 2
+    }
+  ],
+  "guessesLeft": 3,
+  "players": [
+    {
+      "id": "firebase-uid-alice",
+      "name": "Alice",
+      "team": "red",
+      "spymaster": true
+    },
+    {
+      "id": "firebase-uid-bob",
+      "name": "Bob",
+      "team": "blue",
+      "spymaster": true
+    },
+    {
+      "id": "firebase-uid-cara",
+      "name": "Cara",
+      "team": "red",
+      "spymaster": false
+    },
+    {
+      "id": "firebase-uid-dan",
+      "name": "Dan",
+      "team": "blue",
+      "spymaster": false
+    }
+  ],
+  "self": {
+    "playerId": "firebase-uid-cara",
+    "canAct": true
+  },
+  "ownerId": "firebase-uid-alice",
+  "offlinePlayerIds": [
+    "firebase-uid-alice"
+  ]
+}

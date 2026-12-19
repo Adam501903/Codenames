@@ -1,0 +1,28 @@
+name: codenames_game
+description: Embeddable ElBat7a-ready Codenames game module.
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+dependencies:
+  audioplayers: ^6.8.1
+  flutter:
+    sdk: flutter
+  socket_io_client: ^2.0.3+1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/codenames/
+    - assets/fonts/OFL.txt
+  fonts:
+    - family: Fredoka
+      fonts:
+        - asset: assets/fonts/Fredoka-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Fredoka-Bold.ttf
+          # Marked as the heaviest, or text of weight 900 would be thickened until it smudges.
+          weight: 900

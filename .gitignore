@@ -1,0 +1,16 @@
+# Node/Nest backend
+codenames-backend/node_modules/
+codenames-backend/dist/
+codenames-backend/dist-test/
+codenames-backend/.env
+codenames-backend/coverage/
+
+# Flutter/Dart generated files
+**/.dart_tool/
+**/build/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/pubspec_overrides.yaml
+codenames-flutter/packages/codenames_game/pubspec.lock
+**/.idea/

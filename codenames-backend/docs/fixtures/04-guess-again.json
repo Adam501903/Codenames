@@ -1,0 +1,137 @@
+{
+  "protocolVersion": 1,
+  "gameId": "opaque-backend-instance-id",
+  "matchId": 123,
+  "practiceMode": true,
+  "revision": 2,
+  "phase": "GUESS",
+  "serverTimeMs": 1797120009000,
+  "turnDeadlineMs": 1797120129000,
+  "startingTeam": "red",
+  "currentTeam": "red",
+  "cards": [
+    {
+      "word": "Fence",
+      "color": "red"
+    },
+    {
+      "word": "Band"
+    },
+    {
+      "word": "Jail"
+    },
+    {
+      "word": "Owl"
+    },
+    {
+      "word": "Skeleton"
+    },
+    {
+      "word": "Dust"
+    },
+    {
+      "word": "Pipe"
+    },
+    {
+      "word": "Teeth"
+    },
+    {
+      "word": "Knight"
+    },
+    {
+      "word": "Farm"
+    },
+    {
+      "word": "Honey"
+    },
+    {
+      "word": "Crab"
+    },
+    {
+      "word": "Turtle"
+    },
+    {
+      "word": "Glove"
+    },
+    {
+      "word": "Coat"
+    },
+    {
+      "word": "Floor"
+    },
+    {
+      "word": "Queen"
+    },
+    {
+      "word": "Factory"
+    },
+    {
+      "word": "Ice"
+    },
+    {
+      "word": "Coin"
+    },
+    {
+      "word": "Circle"
+    },
+    {
+      "word": "Hotel"
+    },
+    {
+      "word": "Butter"
+    },
+    {
+      "word": "Witch"
+    },
+    {
+      "word": "Wine"
+    }
+  ],
+  "remaining": {
+    "red": 8,
+    "blue": 8
+  },
+  "turns": [
+    {
+      "team": "red",
+      "cards": [
+        0
+      ],
+      "clue": "Galaxy",
+      "number": 2
+    }
+  ],
+  "guessesLeft": 2,
+  "players": [
+    {
+      "id": "firebase-uid-alice",
+      "name": "Alice",
+      "team": "red",
+      "spymaster": true
+    },
+    {
+      "id": "firebase-uid-bob",
+      "name": "Bob",
+      "team": "blue",
+      "spymaster": true
+    },
+    {
+      "id": "firebase-uid-cara",
+      "name": "Cara",
+      "team": "red",
+      "spymaster": false
+    },
+    {
+      "id": "firebase-uid-dan",
+      "name": "Dan",
+      "team": "blue",
+      "spymaster": false
+    }
+  ],
+  "self": {
+    "playerId": "firebase-uid-cara",
+    "canAct": true,
+    "canEndTurn": true
+  },
+  "ownerId": "firebase-uid-alice"
+}
