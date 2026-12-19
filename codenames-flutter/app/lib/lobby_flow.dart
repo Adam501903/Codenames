@@ -734,6 +734,19 @@ class _LobbyWaitingPageState extends State<LobbyWaitingPage> {
                                   label: Text(
                                       ready ? 'REMOVE BOTS' : 'FILL WITH BOTS'),
                                 ),
+                              OutlinedButton.icon(
+                                onPressed: () => Navigator.of(context).pop(),
+                                style: OutlinedButton.styleFrom(
+                                  foregroundColor: Colors.white,
+                                  backgroundColor: const Color(0xFF152238),
+                                  minimumSize: const Size(double.infinity, 54),
+                                  shape: const StadiumBorder(),
+                                  side:
+                                      const BorderSide(color: _pink, width: 2),
+                                ),
+                                icon: const Icon(Icons.logout_rounded),
+                                label: const Text('LEAVE LOBBY'),
+                              ),
                             ],
                           ),
                         ),
@@ -742,7 +755,8 @@ class _LobbyWaitingPageState extends State<LobbyWaitingPage> {
                     IconButton(
                       tooltip: 'Leave',
                       onPressed: () => Navigator.of(context).pop(),
-                      icon: const Icon(Icons.arrow_back_rounded),
+                      icon: const Icon(Icons.arrow_back_rounded,
+                          color: Colors.white),
                     ),
                   ],
                 ),

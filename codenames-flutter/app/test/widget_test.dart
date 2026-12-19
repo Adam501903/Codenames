@@ -131,5 +131,36 @@ void main() {
         await tester.pumpWidget(const SizedBox());
       }, () => server);
     });
+
+    testWidgets('someone who joined can leave again at $size', (tester) async {
+      use(tester);
+      final sent = <String>[];
+      final server = MockClient((request) async {
+        if (request.method == 'POST') {
+          sent.add('${request.url.pathSegments.last} ${request.body}');
+        }
+        return http.Response(jsonEncode(pair), 200);
+      });
+      await http.runWithClient(() async {
+        await tester.pumpWidget(MaterialApp(
+            home: Builder(
+                builder: (context) => TextButton(
+                    onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                            builder: (_) => LobbyWaitingPage(
+                                backend: Uri.parse('http://localhost:1'),
+                                playerId: 'b',
+                                playerName: 'b',
+                                lobby: pair))),
+                    child: const Text('lobby list')))));
+        await tester.tap(find.text('lobby list'));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text('LEAVE LOBBY'));
+        await tester.tap(find.text('LEAVE LOBBY'));
+        await tester.pumpAndSettle();
+        expect(find.text('lobby list'), findsOneWidget);
+        expect(sent, ['leave {"playerId":"b"}']);
+      }, () => server);
+    });
   }
 }

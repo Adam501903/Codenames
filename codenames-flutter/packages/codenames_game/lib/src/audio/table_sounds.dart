@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 
-enum SoundCue { clue, hit, miss, assassin, win }
+enum SoundCue { clue, hit, miss, assassin, shatter, win }
 
 /// Plays the table's sounds. Audio is decoration: a blocked or missing player never affects the game.
 class TableSounds {

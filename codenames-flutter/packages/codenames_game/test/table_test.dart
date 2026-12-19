@@ -1,6 +1,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:codenames_game/src/widgets/screen_break.dart';
 import 'package:codenames_game/src/widgets/word_card.dart';
 
 import 'support.dart';
@@ -129,5 +130,66 @@ void main() {
     expect(find.textContaining('too close'), findsOneWidget);
     await tester.tap(find.text('GIVE CLUE'));
     expect(table.moves, hasLength(2));
+  });
+
+  testWidgets('an opened card fills from a dot, then pops', (tester) async {
+    final table = await pumpTable(tester, fixture('03-guess'));
+    final box = find.byKey(const ValueKey('card-0'));
+    double scale() => tester
+        .widget<ScaleTransition>(
+            find.descendant(of: box, matching: find.byType(ScaleTransition)))
+        .scale
+        .value;
+    double spread() {
+      final clip = tester.widget<ClipPath>(
+          find.descendant(of: box, matching: find.byType(ClipPath)));
+      return clip.clipper!.getClip(const Size(100, 60)).getBounds().width;
+    }
+
+    table.show(fixture('04-guess-again'));
+    await tester.pump();
+    expect((spread(), scale()), (0, 1));
+    await run(tester, 240);
+    expect(spread(), inExclusiveRange(10, 100));
+    expect(scale(), 1, reason: 'it fills first');
+    await run(tester, 320);
+    expect(spread(), greaterThan(116), reason: 'the corners too');
+    expect(scale(), greaterThan(1.05));
+    await tester.pumpAndSettle();
+    expect(scale(), 1);
+  });
+
+  for (final (who, loses) in [('firebase-uid-dan', true), (cara, false)]) {
+    testWidgets('the assassin breaks the screen of $who: $loses',
+        (tester) async {
+      void seen(Map<String, Object?> json) => json['self'] = {'playerId': who};
+      final table = await pumpTable(tester, fixture('05-other-team', seen),
+          size: const Size(390, 844));
+      table.show(fixture('06-game-over', seen));
+      await run(tester, 700);
+      expect(find.byType(ScreenBreak), findsNothing, reason: 'the card first');
+      await run(tester, 800);
+      expect(find.byType(ScreenBreak), loses ? findsOneWidget : findsNothing);
+      await run(tester, 1500);
+      expect(find.text(loses ? 'RED WINS' : 'YOUR TEAM WINS'), findsOneWidget);
+      await tap(tester, find.text('SEE THE TABLE'));
+      expect(find.byType(ScreenBreak), findsNothing, reason: 'whole again');
+      expect(find.text('RESULT').hitTestable(), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('nothing breaks with reduced motion', (tester) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    void seen(Map<String, Object?> json) =>
+        json['self'] = {'playerId': 'firebase-uid-dan'};
+    final table = await pumpTable(tester, fixture('05-other-team', seen));
+    table.show(fixture('06-game-over', seen));
+    await run(tester, 1500);
+    expect(find.byType(ScreenBreak), findsNothing);
+    await run(tester, 1000);
+    expect(find.text('RED WINS'), findsOneWidget);
   });
 }

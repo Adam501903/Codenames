@@ -22,5 +22,5 @@ Teams, roles and the turn limit are set by the platform's signed `initialize`, n
 
 - **Layout:** one column that fills the space it gets, on phones and desktops. On a low screen it scrolls.
 - **Input:** tapping a card selects it and a button opens it, as that can't be undone. Everything is reachable by keyboard and screen reader.
-- **Colors:** each also has its own sign, for those who can't tell them apart.
+- **Motion:** an opened card fills and pops, and the assassin breaks the screen of the team that found it. With the system's reduced-motion setting the screen doesn't break.
 - **Sound:** `launch.soundEnabled` is the starting setting, and the player can mute.

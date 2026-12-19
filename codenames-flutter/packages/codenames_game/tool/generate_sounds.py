@@ -43,3 +43,6 @@ save('hit.wav', mix([(0, tick(rng, 0.6)), (0.04, tone(659.25, 0.4, 0.14)), (0.12
 save('miss.wav', mix([(0, tone(311.13, 0.4, 0.16)), (0.17, tone(233.08, 0.6, 0.24))]))
 save('assassin.wav', mix([(0.22 * step, tone(pitch, 1.2, 0.45)) for step, pitch in enumerate([185, 130.81, 92.5])]))
 save('win.wav', mix([(0.1 * step, tone(pitch, 0.6, 0.22)) for step, pitch in enumerate([523.25, 659.25, 783.99, 1046.5])]))
+# A blow, the crack, and glass falling on the floor.
+splinters = [(0.04 + 1.3 * rng.random() ** 1.6, [value * rng.uniform(0.1, 0.4) for value in tone(rng.uniform(2200, 6500), 0.3, 0.05)]) for _ in range(45)]
+save('shatter.wav', mix([(0, tone(70, 0.5, 0.12)), (0, [rng.uniform(-1, 1) * math.exp(-i / RATE / 0.07) for i in range(int(0.4 * RATE))]), *splinters]))

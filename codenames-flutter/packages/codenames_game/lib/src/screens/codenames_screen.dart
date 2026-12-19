@@ -1,14 +1,18 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 
 import '../audio/table_sounds.dart';
 import '../host/game_host.dart';
 import '../models/game_launch_config.dart';
 import '../models/game_snapshot.dart';
 import '../state/game_controller.dart';
+import '../widgets/screen_break.dart';
 import '../widgets/table_backdrop.dart';
 import '../widgets/word_card.dart';
 
@@ -30,7 +34,8 @@ class CodenamesScreen extends StatefulWidget {
   State<CodenamesScreen> createState() => _CodenamesScreenState();
 }
 
-class _CodenamesScreenState extends State<CodenamesScreen> {
+class _CodenamesScreenState extends State<CodenamesScreen>
+    with SingleTickerProviderStateMixin {
   late final GameController _controller;
   final _sounds = TableSounds();
   late bool _soundOn = widget.launch.soundEnabled;
@@ -52,6 +57,20 @@ class _CodenamesScreenState extends State<CodenamesScreen> {
   /// The last card is seen before the result covers the table.
   bool _showPopup = false;
   Timer? _popupTimer;
+
+  /// The assassin breaks the screen of the team that found it.
+  late final _breaking =
+      AnimationController(vsync: this, duration: ScreenBreak.duration);
+  Timer? _breakTimer;
+  final _screenKey = GlobalKey();
+  final _cardsKey = GlobalKey();
+
+  /// The screen as it was when it broke, until the player looks at the table again.
+  ui.Image? _broken;
+  Offset _impact = Offset.zero;
+
+  /// The assassin's card has filled and popped by then.
+  static const _strikeAfter = Duration(milliseconds: 800);
 
   static const _pink = Color(0xFFFFB3B8);
   static const _lookPause = Duration(milliseconds: 2200);
@@ -76,6 +95,9 @@ class _CodenamesScreenState extends State<CodenamesScreen> {
   void dispose() {
     _countdown.cancel();
     _popupTimer?.cancel();
+    _breakTimer?.cancel();
+    _breaking.dispose();
+    _broken?.dispose();
     _controller.removeListener(_onTableChanged);
     if (widget.controller == null) _controller.dispose();
     _sounds.dispose();
@@ -133,12 +155,56 @@ class _CodenamesScreenState extends State<CodenamesScreen> {
       _play(SoundCue.clue);
     }
     if (next.phase == 'GAME_OVER' && before.phase != 'GAME_OVER') {
-      _popupTimer =
-          Timer(next.endReason == 'forfeit' ? Duration.zero : _lookPause, () {
+      final breaks = next.endReason == 'assassin' &&
+          next.winnerTeam != next.self.team &&
+          !MediaQuery.disableAnimationsOf(context);
+      if (breaks) _breakTimer = Timer(_strikeAfter, _breakScreen);
+      final pause = next.endReason == 'forfeit'
+          ? Duration.zero
+          : breaks
+              ? _strikeAfter + ScreenBreak.duration
+              : _lookPause;
+      _popupTimer = Timer(pause, () {
         _showPopup = true;
         _refresh();
       });
     }
+  }
+
+  void _breakScreen() {
+    // Right after a frame, when everything on the screen has been painted.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _showPopup) return;
+      final screen = _screenKey.currentContext!.findRenderObject()!
+          as RenderRepaintBoundary;
+      final cards = _cardsKey.currentContext?.findRenderObject() as RenderBox?;
+      if (cards == null) return;
+      final index = _controller.snapshot!.cards
+          .indexWhere((card) => card.color == 'assassin');
+      final card = cards.localToGlobal(
+          Offset((index % 5 + 0.5) * cards.size.width / 5,
+              (index ~/ 5 + 0.5) * cards.size.height / 5),
+          ancestor: screen);
+      setState(() {
+        // The card may have been scrolled out of sight.
+        _impact = Offset(card.dx.clamp(0, screen.size.width),
+            card.dy.clamp(0, screen.size.height));
+        _broken = screen.toImageSync(
+            pixelRatio: MediaQuery.devicePixelRatioOf(context));
+      });
+      HapticFeedback.heavyImpact();
+      _play(SoundCue.shatter);
+      _breaking.forward(from: 0);
+    });
+    WidgetsBinding.instance.ensureVisualUpdate();
+  }
+
+  void _seeTable() {
+    setState(() {
+      _showPopup = false;
+      _broken?.dispose();
+      _broken = null;
+    });
   }
 
   void _move(VoidCallback send) {
@@ -208,32 +274,41 @@ class _CodenamesScreenState extends State<CodenamesScreen> {
           textTheme: theme.textTheme.apply(fontFamily: roundFont)),
       child: Scaffold(
         backgroundColor: TableBackdrop.ink,
-        body: TableBackdrop(
-          child: SafeArea(
-            child: DefaultTextStyle.merge(
-              style:
-                  const TextStyle(color: Colors.white, fontFamily: roundFont),
-              child: Stack(
-                children: [
-                  Column(
-                    children: [
-                      _header(snapshot),
-                      Expanded(
-                        child: failed
-                            ? _failure()
-                            : snapshot == null
-                                ? const Center(
-                                    child:
-                                        CircularProgressIndicator(color: gold))
-                                : _table(snapshot),
-                      ),
-                    ],
+        body: DefaultTextStyle.merge(
+          style: const TextStyle(color: Colors.white, fontFamily: roundFont),
+          child: Stack(
+            children: [
+              RepaintBoundary(
+                key: _screenKey,
+                child: TableBackdrop(
+                  child: SafeArea(
+                    child: Column(
+                      children: [
+                        _header(snapshot),
+                        Expanded(
+                          child: failed
+                              ? _failure()
+                              : snapshot == null
+                                  ? const Center(
+                                      child: CircularProgressIndicator(
+                                          color: gold))
+                                  : _table(snapshot),
+                        ),
+                      ],
+                    ),
                   ),
-                  if (snapshot != null && _showPopup && !failed)
-                    _gameOver(snapshot),
-                ],
+                ),
               ),
-            ),
+              if (_broken case final screen? when !failed)
+                Positioned.fill(
+                  child: AbsorbPointer(
+                    child: ScreenBreak(
+                        time: _breaking, screen: screen, impact: _impact),
+                  ),
+                ),
+              if (snapshot != null && _showPopup && !failed)
+                _gameOver(snapshot),
+            ],
           ),
         ),
       ),
@@ -346,16 +421,18 @@ class _CodenamesScreenState extends State<CodenamesScreen> {
                 const SizedBox(height: 10),
                 _status(snapshot),
                 const SizedBox(height: 10),
-                for (var row = 0; row < 5; row++)
-                  SizedBox(
-                    height: height,
-                    child: Row(
-                      children: [
-                        for (var column = 0; column < 5; column++)
-                          Expanded(child: _card(snapshot, row * 5 + column)),
-                      ],
+                Column(key: _cardsKey, children: [
+                  for (var row = 0; row < 5; row++)
+                    SizedBox(
+                      height: height,
+                      child: Row(
+                        children: [
+                          for (var column = 0; column < 5; column++)
+                            Expanded(child: _card(snapshot, row * 5 + column)),
+                        ],
+                      ),
                     ),
-                  ),
+                ]),
                 const SizedBox(height: 12),
                 ConstrainedBox(
                   // Always the same height, so the log stays in its place.
@@ -395,6 +472,7 @@ class _CodenamesScreenState extends State<CodenamesScreen> {
         color: card.color ?? snapshot.key?[index],
         open: card.open,
         selected: _selected == index,
+        spymaster: snapshot.self.spymaster,
         onTap: canOpen
             ? () =>
                 setState(() => _selected = _selected == index ? null : index)
@@ -709,7 +787,8 @@ class _CodenamesScreenState extends State<CodenamesScreen> {
     return Positioned.fill(
       child: ColoredBox(
         color: const Color(0xB3060A14),
-        child: Center(
+        child: SafeArea(
+            child: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(20),
             child: Container(
@@ -748,10 +827,7 @@ class _CodenamesScreenState extends State<CodenamesScreen> {
                     spacing: 12,
                     children: [
                       for (final (label, act) in [
-                        (
-                          'SEE THE TABLE',
-                          () => setState(() => _showPopup = false)
-                        ),
+                        ('SEE THE TABLE', _seeTable),
                         ('LEAVE', _leave),
                       ])
                         TextButton(
@@ -770,7 +846,7 @@ class _CodenamesScreenState extends State<CodenamesScreen> {
               ),
             ),
           ),
-        ),
+        )),
       ),
     );
   }
