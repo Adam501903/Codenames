@@ -1,9 +1,9 @@
 # Node/Nest backend
-codenames-backend/node_modules/
-codenames-backend/dist/
-codenames-backend/dist-test/
-codenames-backend/.env
-codenames-backend/coverage/
+spygame-backend/node_modules/
+spygame-backend/dist/
+spygame-backend/dist-test/
+spygame-backend/.env
+spygame-backend/coverage/
 
 # Flutter/Dart generated files
 **/.dart_tool/
@@ -12,5 +12,5 @@ codenames-backend/coverage/
 **/.flutter-plugins-dependencies
 **/.packages
 **/pubspec_overrides.yaml
-codenames-flutter/packages/codenames_game/pubspec.lock
+spygame-flutter/packages/spy_game/pubspec.lock
 **/.idea/

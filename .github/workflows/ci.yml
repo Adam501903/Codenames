@@ -15,14 +15,14 @@ jobs:
         node: [22, 26]
     defaults:
       run:
-        working-directory: codenames-backend
+        working-directory: spygame-backend
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: ${{ matrix.node }}
           cache: npm
-          cache-dependency-path: codenames-backend/package-lock.json
+          cache-dependency-path: spygame-backend/package-lock.json
       - run: npm ci
       - name: Lint
         run: npm run lint
@@ -42,20 +42,20 @@ jobs:
           channel: stable
           cache: true
       - name: Game package
-        working-directory: codenames-flutter/packages/codenames_game
+        working-directory: spygame-flutter/packages/spy_game
         run: |
           flutter pub get
           flutter analyze
           flutter test
       - name: Standalone app
-        working-directory: codenames-flutter/app
+        working-directory: spygame-flutter/app
         run: |
           flutter pub get
           flutter analyze
           flutter test
           flutter build web
       - name: Second host embedding the package
-        working-directory: codenames-flutter/example_host
+        working-directory: spygame-flutter/example_host
         run: |
           flutter pub get
           flutter analyze
